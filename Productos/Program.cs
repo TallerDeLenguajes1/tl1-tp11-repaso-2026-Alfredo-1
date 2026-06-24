@@ -1,6 +1,10 @@
 ﻿using espacioProducto;
+using espacioProductoFiltrado;
 using System.Text.Json;
+
 List<Producto> productos = new List<Producto>();
+List<ProductoFiltrado> productosfiltrados = new List<ProductoFiltrado>();
+
 string nombreArchivo = "productos1.json";
 controlExistenciaArchivo(nombreArchivo);
 productos = LeerJson(nombreArchivo);
