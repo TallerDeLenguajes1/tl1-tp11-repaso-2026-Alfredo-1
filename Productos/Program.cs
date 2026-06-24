@@ -1,37 +1,46 @@
 ﻿using espacioProducto;
 using espacioProductoFiltrado;
-using System.Reflection;
 using System.Text.Json;
 
 List<Producto> productos = new List<Producto>();
 List<ProductoFiltrado> productosfiltrados = new List<ProductoFiltrado>();
 string nombreArchivo = "productos1.json";
 string nuevoArchivo = "Reporte.json";
-
-controlExistenciaArchivo(nombreArchivo);
-productos = LeerJson(nombreArchivo);
-Filtrar(productos, productosfiltrados);
-
-string JsonAGuardar = JsonSerializer.Serialize(productosfiltrados);
-guardarArchivo(JsonAGuardar, nuevoArchivo);
-
-
-void controlExistenciaArchivo(string archivo)
+if (controlExistenciaArchivo(nombreArchivo))
 {
-    if (!File.Exists(archivo))//si el archivo no existe da un aviso
+    productos = LeerJson(nombreArchivo);
+    Filtrar(productos, productosfiltrados);
+
+    string JsonAGuardar = JsonSerializer.Serialize(productosfiltrados);
+    guardarArchivo(JsonAGuardar, nuevoArchivo);
+}
+Console.WriteLine("\nFin del programa\n");
+
+
+
+
+bool controlExistenciaArchivo(string archivo)
+{
+    if (!File.Exists(archivo))//si el archivo no existe da un aviso y devuelve false
     {
         Console.ForegroundColor = ConsoleColor.DarkRed;
         Console.WriteLine("\nEl Archivo no existe.\n");
         Console.ResetColor();//vuelve al color original
-        Console.WriteLine("Agregue el archivo a la carpeta del programa\n");
+        Console.WriteLine("Agregue el archivo 'productos1.json' a la carpeta del programa\n");
+        return false;
     }
     else
-        Console.WriteLine("\nEl Archivo Existe.\n");
+    {//si existe avisa y devuelve true
+      Console.WriteLine("\nEl Archivo Existe.\n");
+      return true;  
+    }
+        
 }
 
 List<Producto> LeerJson(string nombreArchivo)
-{
+{   //lee todas las lineas del archivo
     string productos = File.ReadAllText(nombreArchivo);
+    //descerealiza y guarda en una lista
     List<Producto> produc = JsonSerializer.Deserialize<List<Producto>>(productos);
 
     return produc;
@@ -40,10 +49,12 @@ List<Producto> LeerJson(string nombreArchivo)
 void Filtrar(List<Producto> productos, List<ProductoFiltrado> productosFiltrados)
 {
     foreach (var producto in productos)
-    {
+    {   // Crea un objeto nuevo y vacío en cada vuelta
         ProductoFiltrado objetoProductoFiltrado = new ProductoFiltrado();
+        //guarda los valores de la lista que esta recorriendo
         objetoProductoFiltrado.Nombre = producto.Nombre;
         objetoProductoFiltrado.ValorTotalStock = producto.ValorTotalStock();
+        // Si el producto necesita reposición, asigna 1; si no, asigna 0
         if(producto.NecesitaRepo())
         {
             objetoProductoFiltrado.NecesitaRepo = 1;
@@ -52,7 +63,7 @@ void Filtrar(List<Producto> productos, List<ProductoFiltrado> productosFiltrados
         {
             objetoProductoFiltrado.NecesitaRepo = 0;
         }
-
+        // Agrega el nuevo objeto con sus datos a la nueva lista
         productosFiltrados.Add(objetoProductoFiltrado);
     }
 }
@@ -69,7 +80,7 @@ void guardarArchivo(string archivo, string nombreArch)
     }else
     {   //crea y escribe dentro del archivo
         File.WriteAllText(rutaArchivo, archivo);
-        Console.WriteLine("\nSe creo exitosamente el archivo\n");
+        Console.WriteLine("\nSe creo exitosamente el nuevo archivo\n");
     }
         
 }
