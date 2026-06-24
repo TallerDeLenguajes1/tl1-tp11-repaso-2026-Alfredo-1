@@ -13,4 +13,8 @@ public class Producto
     // "Precio": 85.50,
     // "Stock": 12,
     // "Categoria": "Periféricos"
+    public double ValorTotalStock ()
+    {
+        return Precio * Stock;
+    }
 }
