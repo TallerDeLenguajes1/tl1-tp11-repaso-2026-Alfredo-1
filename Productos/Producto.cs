@@ -17,4 +17,8 @@ public class Producto
     {
         return Precio * Stock;
     }
+    public bool NecesitaRepo()
+    {
+        if(Stock < 3){return true;}else{return false;}
+    }
 }
